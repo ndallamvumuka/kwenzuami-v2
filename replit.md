@@ -130,8 +130,8 @@ kwenzuami/
 ```
 
 ### Workflows
-- **KwenzuAmi Frontend**: `cd kwenzuami/frontend && npm run dev` (port 5173)
-- **KwenzuAmi Backend**: `cd kwenzuami/backend && npm run dev` (port 3001) — requires env vars (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY)
+- **KwenzuAmi Frontend**: `cd kwenzuami/frontend && npm run dev` (port 5173) — runs independently, serves as preview entrypoint
+- **KwenzuAmi Backend**: `cd kwenzuami/backend && npm run dev` (port 3001) — will not start until env vars are configured (see below). Set the required environment variables first, then restart the workflow.
 
 ### Required Environment Variables (backend/.env)
 - `ANTHROPIC_API_KEY` — Anthropic Claude API key
