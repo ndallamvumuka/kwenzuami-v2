@@ -94,3 +94,49 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+## KwenzuAmi Project
+
+Portuguese-language AI chat application (business idea diagnostic tool for Angolan entrepreneurs). Located at `kwenzuami/` in the project root — a standalone Node.js + React project separate from the pnpm monorepo.
+
+### Stack
+- **Backend**: Node.js + Express 4, Anthropic Claude AI, Supabase (database), Winston (logging), Zod (validation)
+- **Frontend**: React 18 + Vite 5, Tailwind CSS 3, Axios
+- **External services**: Anthropic API, Supabase (requires env vars in `backend/.env`)
+
+### Structure
+```text
+kwenzuami/
+├── backend/                  # Node.js + Express API
+│   ├── src/
+│   │   ├── index.js          # Entry point
+│   │   ├── lib/              # anthropic.js, supabase.js, logger.js
+│   │   ├── middleware/       # rateLimiter.js, errorHandler.js
+│   │   ├── routes/           # auth.js, chat.js
+│   │   └── services/         # sessionService.js, aiService.js
+│   ├── supabase_schema.sql   # Run in Supabase SQL Editor
+│   └── .env.example          # Template for environment variables
+├── frontend/                 # React (Vite) + Tailwind
+│   ├── src/
+│   │   ├── App.jsx, main.jsx
+│   │   ├── components/       # ChatWindow.jsx, Sidebar.jsx
+│   │   ├── pages/            # LoginPage.jsx, DashboardPage.jsx
+│   │   ├── hooks/            # useKwenzu.js
+│   │   └── lib/              # api.js (Axios client)
+│   └── vite.config.js
+├── railway.toml              # Railway deployment config
+├── DEPLOY.md                 # Deployment guide
+└── README.md
+```
+
+### Workflows
+- **KwenzuAmi Frontend**: `cd kwenzuami/frontend && npm run dev` (port 5173)
+- **KwenzuAmi Backend**: `cd kwenzuami/backend && npm run dev` (port 3001) — requires env vars (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY)
+
+### Required Environment Variables (backend/.env)
+- `ANTHROPIC_API_KEY` — Anthropic Claude API key
+- `SUPABASE_URL` — Supabase project URL
+- `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key
+- `PORT` (default 3001)
+- `FRONTEND_URL` (default http://localhost:5173)
+- `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX_REQUESTS`
